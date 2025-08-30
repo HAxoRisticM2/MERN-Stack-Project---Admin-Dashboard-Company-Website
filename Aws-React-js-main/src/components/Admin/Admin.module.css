@@ -1,0 +1,467 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9fafb;
+  color: #333;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px; /* Slightly wider for better spacing */
+  background: linear-gradient(180deg, #111827, #1f2937);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navList {
+  list-style: none;
+  padding: 1rem 0; /* Changed padding to top/bottom only */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Reduced gap between main items */
+}
+
+.navItem,
+.navItemBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* Reduced gap between icon and text */
+  padding: 0.75rem 1.5rem; /* Increased horizontal padding */
+  border-radius: 0px; /* Remove border radius for a modern flush look */
+  color: #d1d5db;
+  text-decoration: none;
+  transition: all 0.2s ease; /* Transition all properties */
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  position: relative;
+}
+
+.navItem:hover,
+.navItemBtn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  padding-left: 2rem; /* Indent on hover for a subtle effect */
+}
+
+/* New: Style for the dropdown arrow */
+.dropdownArrow {
+  margin-left: auto; /* Push the arrow to the far right */
+  transition: transform 0.3s ease; /* Animate the arrow */
+  color: #9ca3af; /* Lighter color for the arrow */
+}
+
+/* Rotate arrow when parent is hovered/focused */
+.dropdownWrapper:hover .dropdownArrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown wrapper */
+.dropdownWrapper {
+  position: relative;
+}
+
+/* Dropdown menu */
+.dropdownMenu {
+  position: absolute;
+  top: 100%; /* Position right below the parent button */
+  left: 0;
+  background: #374151; /* Changed to a darker, more neutral grey */
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  min-width: 200px; /* Match sidebar width */
+  opacity: 0;
+  transform: translateY(5px); /* Start slightly lower */
+  pointer-events: none; /* Prevent interactions when hidden */
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 1000;
+}
+
+/* Show dropdown on hover and focus */
+.dropdownWrapper:hover .dropdownMenu,
+.dropdownWrapper:focus-within .dropdownMenu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdownItem {
+  display: block;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdownItem:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.search {
+  width: 240px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.search:focus {
+  border-color: #3b82f6;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.notification {
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.notificationBadge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+}
+
+.profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #e5e7eb;
+  transition: transform 0.2s;
+}
+
+.profile:hover {
+  transform: scale(1.05);
+}
+/* ===== CONTENT SECTION ===== */
+.content {
+  padding: 2rem;
+  flex: 1;
+}
+
+.content h2 {
+  color: #1f2937;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* ===== TABLE STYLING ===== */
+.tableContainer {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th {
+  background-color: #f8fafc;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.table td {
+  padding: 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #4b5563;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover {
+  background-color: #f9fafb;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.actionBtn {
+  padding: 0.5rem 1rem;
+  margin-right: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Edit Button */
+.actionBtn:first-child {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.actionBtn:first-child:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* Delete Button */
+.actionBtn:last-child {
+  background-color: #ef4444;
+  color: white;
+}
+
+.actionBtn:last-child:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* ===== STATUS BADGES (For Future Use) ===== */
+.statusBadge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.statusActive {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.statusInactive {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* ===== EMPTY STATE ===== */
+.emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: #6b7280;
+}
+
+.emptyState p {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+/* Icon Button Styles */
+.actionBtn {
+  padding: 0.5rem;
+  margin-right: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionBtn svg {
+  font-size: 0.9rem;
+}
+/* Add these to your existing Admin.module.css */
+
+/* Mobile Menu Toggle Button */
+.menuToggle {
+  display: none;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .menuToggle {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -220px;
+    height: 100vh;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  /* Overlay when menu is open */
+  .sidebar.active::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  /* Adjust header for mobile */
+  .header {
+    padding: 1rem;
+  }
+
+  .search {
+    width: 180px;
+  }
+
+  /* Ensure dropdowns work on mobile */
+  .dropdownWrapper:hover .dropdownMenu,
+  .dropdownWrapper:focus-within .dropdownMenu {
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    box-shadow: none;
+  }
+}
+
+/* Tablet Responsive Styles */
+@media (max-width: 1024px) {
+  .content {
+    padding: 1.5rem;
+  }
+
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.75rem;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .headerRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  .content h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Make table scrollable on mobile */
+  .tableContainer {
+    overflow-x: auto;
+  }
+
+  .table {
+    min-width: 500px;
+  }
+
+  .actionBtn {
+    padding: 0.4rem;
+    margin-right: 0.5rem;
+  }
+
+  .actionBtn svg {
+    font-size: 0.8rem;
+  }
+}
+/* Prevent body scroll when menu is open on mobile */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Touch-friendly buttons */
+.navItem,
+.navItemBtn,
+.actionBtn {
+  touch-action: manipulation;
+}
+
+/* Better focus states for accessibility */
+.navItem:focus,
+.navItemBtn:focus,
+.actionBtn:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
