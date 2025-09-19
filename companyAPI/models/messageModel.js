@@ -11,11 +11,6 @@ const MessageSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    phone: String, // Important for service requests!
-    subject: {
-      type: String,
-      required: true,
-    },
     message: {
       type: String,
       required: true,

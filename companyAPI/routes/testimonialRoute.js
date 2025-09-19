@@ -9,6 +9,8 @@ router.get("/", testimonialController.getAllTestimonials);
 
 router.post(
   "/",
+  authController.protect,
+  authController.restrictTo("admin", "editor"),
   uploadSingle("image"),
   processImage("Testimonial"),
   addImageToBody("image"),
@@ -17,12 +19,19 @@ router.post(
 
 router.patch(
   "/:id",
+  authController.protect,
+  authController.restrictTo("admin", "editor"),
   uploadSingle("image"),
   processImage("Testimonial"),
   addImageToBody("image"),
   testimonialController.updateTestimonial
 );
 
-router.delete("/:id", testimonialController.deleteTestimonial);
+router.delete(
+  "/:id",
+  authController.protect,
+  authController.restrictTo("admin", "editor"),
+  testimonialController.deleteTestimonial
+);
 
 module.exports = router;

@@ -21,5 +21,5 @@ app.use("/api/testimonial", require("./routes/testimonialRoute"));
 app.use("/api/ourTeam", require("./routes/ourTeamRoute"));
 app.use("/api/users", require("./routes/userRouter"));
 app.use("/api/mail", require("./routes/mailRouter"));
-app.use("/api/contact", require("./routes/messageRoute"));
+app.use("/api/messages", require("./routes/messageRoute"));
 module.exports = app;

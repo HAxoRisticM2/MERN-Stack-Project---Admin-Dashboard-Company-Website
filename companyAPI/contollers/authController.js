@@ -4,7 +4,7 @@ const User = require("../models/userModel");
 const catchAsync = require("../utils/catchAsync");
 const AppError = require("../utils/appError");
 const bcrypt = require("bcryptjs");
-
+const TokenBlacklist = require("../models/tokenBlacklistModel");
 // ========================
 // JWT Utility
 // ========================
@@ -83,10 +83,16 @@ exports.protect = catchAsync(async (req, res, next) => {
     );
   }
 
-  // 2) Verify token
+  // 2) Check if token is blacklisted
+  const blacklistedToken = await TokenBlacklist.findOne({ token });
+  if (blacklistedToken) {
+    return next(new AppError("This token is no longer valid.", 401));
+  }
+
+  // 3) Verify token
   const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-  // 3) Check if user still exists
+  // 4) Check if user still exists
   const currentUser = await User.findById(decoded.id);
   if (!currentUser) {
     return next(
@@ -94,7 +100,7 @@ exports.protect = catchAsync(async (req, res, next) => {
     );
   }
 
-  // 4) Attach user to request
+  // 5) Attach user to request
   req.user = currentUser;
   console.log("Token verified:", req.user);
 
@@ -117,3 +123,46 @@ exports.restrictTo = (...roles) => {
     next();
   };
 };
+// ========================
+// LOGOUT
+// ========================
+exports.logout = catchAsync(async (req, res, next) => {
+  // 1) Get token from Authorization header
+  let token;
+  if (
+    req.headers.authorization &&
+    req.headers.authorization.startsWith("Bearer")
+  ) {
+    token = req.headers.authorization.split(" ")[1];
+  }
+
+  if (!token) {
+    return next(new AppError("No token provided", 400));
+  }
+
+  // 2) Verify token to get expiration time
+  let decoded;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch (err) {
+    // If token is invalid, we still return success for security reasons
+    return res.status(200).json({
+      status: "success",
+      message: "Logged out successfully",
+    });
+  }
+
+  // 3) Add token to blacklist with expiration time
+  const expiresAt = new Date(decoded.exp * 1000); // Convert JWT exp to Date
+
+  await TokenBlacklist.create({
+    token,
+    expiresAt,
+  });
+
+  // 4) Send response
+  res.status(200).json({
+    status: "success",
+    message: "Logged out successfully",
+  });
+});
